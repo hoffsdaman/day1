@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>teddy bed — Product Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#18404B;
+    --accent:#D8A476;
+    --cream:#EDDCC7;
+    --bg:#F4EFE9;
+    --paper:#FFFFFF;
+    --text:#243b41;
+    --muted:#5f7378;
+    --line:#e4dccf;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:880px;margin:0 auto;padding:64px 24px 96px;}
+  header.hero{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:48px 44px;
+    margin-bottom:40px;
+  }
+  .kicker{
+    font-size:13px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--accent);font-weight:600;margin:0 0 14px;
+  }
+  h1{
+    font-size:40px;line-height:1.1;margin:0 0 18px;
+    color:var(--ink);font-weight:700;letter-spacing:-.02em;
+  }
+  .lede{font-size:18px;color:var(--muted);margin:0;max-width:60ch;}
+  section{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:38px 44px;
+    margin-bottom:28px;
+  }
+  h2{
+    font-size:13px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--accent);font-weight:600;margin:0 0 20px;
+  }
+  h3{
+    font-size:24px;color:var(--ink);font-weight:700;
+    margin:0 0 10px;letter-spacing:-.01em;
+  }
+  p{margin:0 0 16px;}
+  .oneliner{
+    font-size:19px;color:var(--ink);font-weight:500;line-height:1.55;
+    border-left:3px solid var(--accent);padding-left:18px;margin:0 0 22px;
+  }
+  .label{font-weight:600;color:var(--ink);}
+  .not-building{
+    background:var(--bg);border-radius:12px;padding:20px 24px;
+    color:var(--muted);font-size:15px;margin-top:6px;
+  }
+  dl.kv{margin:0;display:grid;grid-template-columns:200px 1fr;gap:0;}
+  dl.kv > div{
+    display:contents;
+  }
+  dl.kv dt{
+    padding:14px 0;border-top:1px solid var(--line);
+    font-weight:600;color:var(--ink);
+  }
+  dl.kv dd{
+    padding:14px 0;border-top:1px solid var(--line);margin:0;color:var(--text);
+  }
+  dl.kv dt:first-of-type,dl.kv dd:first-of-type{border-top:none;}
+  .swatches{display:inline-flex;gap:8px;vertical-align:middle;margin-left:2px;}
+  .sw{width:20px;height:20px;border-radius:6px;border:1px solid rgba(0,0,0,.12);display:inline-block;}
+  .pill{
+    display:inline-block;background:var(--cream);color:var(--ink);
+    border-radius:999px;padding:4px 12px;font-size:13px;font-weight:500;
+    margin:0 6px 6px 0;
+  }
+  .build{border-top:4px solid var(--ink);}
+  .build.two{border-top-color:var(--accent);}
+  .goal{
+    background:var(--bg);border-radius:12px;padding:20px 24px;margin:0 0 24px;
+  }
+  .goal .label{display:block;margin-bottom:6px;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);}
+  .checkgroup{margin:0 0 8px;}
+  .checkgroup h4{
+    font-size:15px;font-weight:600;color:var(--ink);margin:24px 0 12px;
+  }
+  ul.check{list-style:none;margin:0;padding:0;}
+  ul.check li{
+    position:relative;padding:8px 0 8px 34px;border-top:1px solid var(--line);
+    font-size:15px;
+  }
+  ul.check li:first-child{border-top:none;}
+  ul.check li::before{
+    content:"";position:absolute;left:0;top:11px;
+    width:18px;height:18px;border-radius:5px;
+    border:2px solid var(--accent);background:var(--paper);
+  }
+  ul.check li::after{
+    content:"";position:absolute;left:6px;top:14px;
+    width:5px;height:9px;border:solid var(--ink);
+    border-width:0 2px 2px 0;transform:rotate(45deg);
+  }
+  footer{text-align:center;color:var(--muted);font-size:13px;margin-top:40px;}
+  @media (max-width:640px){
+    .wrap{padding:40px 16px 64px;}
+    header.hero,section{padding:28px 22px;}
+    h1{font-size:30px;}
+    dl.kv{grid-template-columns:1fr;}
+    dl.kv dt{padding-bottom:2px;}
+    dl.kv dd{padding-top:2px;border-top:none;}
+    dl.kv dt{border-top:1px solid var(--line);}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <p class="kicker">Product Plan</p>
+    <h1>teddy bed</h1>
+    <p class="lede">A CRM that gives every inquiry one home, one live status, and one place to see what's still open — so no lead ever gets lost in space again.</p>
+  </header>
+
+  <section>
+    <h2>What we're actually building and why</h2>
+    <p class="oneliner">This CRM lets me open one screen each morning and see every single person who wants a bed or needs help — pre-sale buyers and existing customers alike — each with a live status, so nothing sits un-owned in an Instagram DM, a Facebook message, or the support inbox ever again.</p>
+    <p>Today those inquiries scatter across three places with no single home and no one accountable, so leads worth $800–$3,000 quietly go cold. After this exists, I can do the one thing I can't do now: know, at a glance, exactly what's still open and who needs a follow-up.</p>
+    <p><span class="label">Who it's for:</span> me as the operator running teddy bed and answering every inquiry, plus the two kinds of people who fill out my form — first-time buyers with questions before they buy a cot-to-bed setup, and existing customers chasing delivery, order changes, or returns.</p>
+    <div class="not-building">
+      <span class="label">Deliberately NOT building:</span> no affiliates, no subscriptions, no cohorts, no analytics dashboards, no integrations beyond what's named here. If it isn't load-bearing for capturing and working a lead, it's out.
+    </div>
+  </section>
+
+  <section>
+    <h2>The interview, at a glance</h2>
+    <dl class="kv">
+      <dt>Business</dt><dd>teddy bed — kids' beds &amp; mattresses for the cot-to-first-bed transition</dd>
+      <dt>Price range</dt><dd>$800 – $3,000 AUD per sale</dd>
+      <dt>The gap (Q1)</dt><dd>Inquiries scatter across Gmail support, Instagram DMs &amp; Facebook DMs — no single home, no owner, no "open" view. Leads aren't followed up and get lost.</dd>
+      <dt>90-day win (Q2)</dt><dd>Every inquiry visible with a live status; I always know exactly what's open and needs follow-up. ~50 inquiries per week.</dd>
+      <dt>Inquiry types (Q4)</dt><dd>
+        <span class="pill">product_question</span>
+        <span class="pill">delivery_cost</span>
+        <span class="pill">order_tracking</span>
+        <span class="pill">order_change</span>
+        <span class="pill">return_exchange</span>
+      </dd>
+      <dt>Design system (Q5)</dt><dd>Minimalist Apple — clean, calm, premium</dd>
+      <dt>Brand colors (Q6)</dt><dd>
+        <span class="swatches">
+          <span class="sw" style="background:#18404B"></span>
+          <span class="sw" style="background:#D8A476"></span>
+          <span class="sw" style="background:#EDDCC7"></span>
+          <span class="sw" style="background:#F4EFE9"></span>
+        </span>
+        &nbsp;#18404B · #D8A476 · #EDDCC7 · #F4EFE9
+      </dd>
+      <dt>Custom attributes (Q7)</dt><dd>child_name (text) · child_birthdate (date)</dd>
+      <dt>Domain (Q8)</dt><dd>www.teddybed.com.au</dd>
+    </dl>
+  </section>
+
+  <section class="build">
+    <h2>Build 1 (small) — Prove the loop</h2>
+    <div class="goal">
+      <span class="label">Goal</span>
+      A stranger can submit an inquiry on my live site and I can see that lead inside /admin, on the same day, without anyone touching the database by hand. This closes the exact gap I named in Q1. It is the smallest thing that proves the whole system works end to end. Nothing else matters until this is real.
+    </div>
+    <p><span class="label">Scope:</span> the People and Contacts tables with my custom attributes wired into the jsonb column; a working contact form on the live marketing site that writes a People row (upserted by email) and a linked Contacts row; one admin login with a single verified account; one admin page that lists incoming leads newest first.</p>
+
+    <div class="checkgroup">
+      <h4>Definition of Done — every box must be true</h4>
+      <ul class="check">
+        <li>The contact form is live on my real domain, not localhost.</li>
+        <li>Submitting it creates exactly one People row and one linked Contacts row, deduplicated by email on repeat submits.</li>
+        <li>My chosen custom attributes are saved correctly inside attributes.</li>
+        <li>A new Contacts row lands in status new_lead.</li>
+        <li>I can log in to /admin with my one seeded account.</li>
+        <li>The admin leads page shows the submission within seconds, newest first.</li>
+        <li>I personally run the full flow once: submit as a visitor, log in, see it.</li>
+      </ul>
+    </div>
+
+    <div class="checkgroup">
+      <h4>Success Criteria — how we know it's good, not just done</h4>
+      <ul class="check">
+        <li>From a cold start, I can go submit to visible in under 60 seconds.</li>
+        <li>Two submissions from the same email produce one person, not two.</li>
+        <li>I can read the lead's name, type, message, and my custom attributes on the admin page without opening Supabase.</li>
+        <li>No lead can land and go unseen, which is the failure mode I named in Q1.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="build two">
+    <h2>Build 2 (all) — Make it the system I run the business from</h2>
+    <div class="goal">
+      <span class="label">Goal</span>
+      Turn the proven loop into the place I actually manage relationships and money. After this, I work leads, record what people bought, and keep my newsletter list entirely from /admin behind my login, and every new lead gets an automatic confirmation email. This is what makes my Q2 ninety-day win achievable.
+    </div>
+    <p><span class="label">Scope:</span> the rest of the /admin back end behind my login: the full People directory, all inquiries with working pipeline stages, the Orders list, and the Newsletter list (ok_to_contact = true). Plus Resend wired so a confirmation email fires on form submit. Every Contacts status change writes an activity_log row.</p>
+
+    <div class="checkgroup">
+      <h4>Definition of Done — every box must be true</h4>
+      <ul class="check">
+        <li>All four parts (People, Contacts, Orders, Newsletter) are visible and usable in /admin, and all of /admin sits behind my login.</li>
+        <li>I can move a Contacts row through new_lead to contacted to discovery_call to proposal to won or lost from the interface.</li>
+        <li>Each status change writes one activity_log row with from_status, to_status, and actor.</li>
+        <li>The People directory is searchable and shows my custom attributes.</li>
+        <li>I can add an Orders row against a person and see it on their record.</li>
+        <li>The Newsletter list shows everyone with ok_to_contact = true.</li>
+        <li>Resend is connected, the sending domain is verified, and a real confirmation email arrives after a form submit.</li>
+      </ul>
+    </div>
+
+    <div class="checkgroup">
+      <h4>Success Criteria — how we know it's good, not just done</h4>
+      <ul class="check">
+        <li>I can run a lead from first inquiry to won without leaving /admin or touching the database.</li>
+        <li>A person's full history (their inquiries, status changes, and orders) is visible in one place.</li>
+        <li>A test submission produces a confirmation email in the inbox, not spam, with my domain as the sender.</li>
+        <li>Nothing in /admin is reachable without logging in.</li>
+        <li>At my real inquiry volume from Q2 (about 50 inquiries a week), this keeps up without me dropping to the database by hand.</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>teddy bed · product plan · matches Working Files/product-plan.md</footer>
+
+</div>
+</body>
+</html>

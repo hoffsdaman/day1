@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>teddy bed — Architecture</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#18404B;
+    --accent:#D8A476;
+    --cream:#EDDCC7;
+    --bg:#F4EFE9;
+    --paper:#FFFFFF;
+    --text:#243b41;
+    --muted:#5f7378;
+    --line:#e4dccf;
+    --mono:'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;background:var(--bg);color:var(--text);
+    font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.6;-webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:880px;margin:0 auto;padding:64px 24px 96px;}
+  header.hero{
+    background:var(--paper);border:1px solid var(--line);border-radius:18px;
+    padding:48px 44px;margin-bottom:40px;
+  }
+  .kicker{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600;margin:0 0 14px;}
+  h1{font-size:38px;line-height:1.1;margin:0 0 18px;color:var(--ink);font-weight:700;letter-spacing:-.02em;}
+  .lede{font-size:18px;color:var(--muted);margin:0;max-width:62ch;}
+  section{
+    background:var(--paper);border:1px solid var(--line);border-radius:18px;
+    padding:38px 44px;margin-bottom:28px;
+  }
+  h2{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600;margin:0 0 20px;}
+  h3{font-size:20px;color:var(--ink);font-weight:700;margin:26px 0 8px;letter-spacing:-.01em;}
+  h3:first-of-type{margin-top:0;}
+  p{margin:0 0 16px;}
+  code{font-family:var(--mono);font-size:.9em;background:var(--bg);padding:2px 6px;border-radius:5px;color:var(--ink);}
+  .layer{border-left:3px solid var(--accent);padding-left:18px;margin:0 0 18px;}
+  .layer .label{font-weight:600;color:var(--ink);}
+  ol.flow{margin:0;padding-left:0;list-style:none;counter-reset:step;}
+  ol.flow li{
+    position:relative;padding:12px 0 12px 46px;border-top:1px solid var(--line);
+  }
+  ol.flow li:first-child{border-top:none;}
+  ol.flow li::before{
+    counter-increment:step;content:counter(step);
+    position:absolute;left:0;top:12px;width:28px;height:28px;border-radius:50%;
+    background:var(--ink);color:var(--paper);font-size:14px;font-weight:600;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .env{margin:0;padding:0;list-style:none;}
+  .env li{padding:10px 0;border-top:1px solid var(--line);font-size:15px;}
+  .env li:first-child{border-top:none;}
+  .env code{font-weight:600;}
+  .tablewrap{overflow-x:auto;margin:8px 0 28px;}
+  table{border-collapse:collapse;width:100%;font-size:14px;min-width:560px;}
+  caption{
+    text-align:left;font-size:18px;font-weight:700;color:var(--ink);
+    padding:0 0 4px;caption-side:top;
+  }
+  caption .sub{display:block;font-size:13px;font-weight:400;color:var(--muted);margin-top:2px;}
+  thead th{
+    text-align:left;background:var(--ink);color:var(--paper);
+    padding:10px 14px;font-weight:600;font-size:13px;letter-spacing:.02em;
+  }
+  thead th:first-child{border-top-left-radius:10px;}
+  thead th:last-child{border-top-right-radius:10px;}
+  tbody td{padding:10px 14px;border-top:1px solid var(--line);vertical-align:top;}
+  tbody tr:nth-child(even){background:var(--bg);}
+  td:first-child code{background:transparent;padding:0;font-weight:600;}
+  .rel{margin:0;padding:0;list-style:none;}
+  .rel li{
+    padding:12px 16px;background:var(--bg);border-radius:10px;margin-bottom:10px;
+    font-size:15px;color:var(--ink);font-weight:500;
+  }
+  .note-newsletter{
+    background:var(--cream);border-radius:12px;padding:18px 22px;
+    font-size:15px;color:var(--ink);
+  }
+  footer{text-align:center;color:var(--muted);font-size:13px;margin-top:40px;}
+  @media (max-width:640px){
+    .wrap{padding:40px 16px 64px;}
+    header.hero,section{padding:28px 22px;}
+    h1{font-size:28px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <p class="kicker">Architecture · Technical companion</p>
+    <h1>How teddy bed's CRM is built</h1>
+    <p class="lede">The technical companion to the product plan. Same system, described so an operator can follow how a lead moves from the form to a worked deal.</p>
+  </header>
+
+  <section>
+    <h2>1 · Overview</h2>
+    <p>This is a Next.js (App Router) app deployed on Vercel, backed by a Supabase Postgres database, with Resend for email. It has two surfaces: a public marketing site that captures leads, and an <code>/admin</code> CRM. <code>/admin</code> starts open and unprotected so we can build fast, and gets locked down with email-and-password Supabase Auth later in the build.</p>
+  </section>
+
+  <section>
+    <h2>2 · How the pieces fit</h2>
+    <div class="layer">
+      <span class="label">Next.js (App Router)</span> — renders the public site and <code>/admin</code>; server code handles form submissions and all database reads and writes. Nothing sensitive runs in the browser.
+    </div>
+    <div class="layer">
+      <span class="label">Vercel</span> — hosts and deploys the app; environment variables hold every secret; a git push deploys.
+    </div>
+    <div class="layer">
+      <span class="label">Supabase (Postgres)</span> — the database. Accessed server-side only, using the service key. Secrets never reach the browser.
+    </div>
+    <div class="layer">
+      <span class="label">Resend</span> — sends the confirmation email when a lead comes in (wired in Build 2).
+    </div>
+
+    <h3>Environment variables</h3>
+    <ul class="env">
+      <li><code>NEXT_PUBLIC_SUPABASE_URL</code> — the address of the Supabase project.</li>
+      <li><code>NEXT_PUBLIC_SUPABASE_ANON_KEY</code> — the public client key, safe for the browser.</li>
+      <li><code>SUPABASE_SERVICE_ROLE_KEY</code> — the server-only master key for all reads and writes. Never exposed to the client.</li>
+      <li><code>RESEND_API_KEY</code> — authorizes sending the confirmation email through Resend.</li>
+      <li><code>NEXT_PUBLIC_SITE_URL</code> — the live domain (www.teddybed.com.au), used for email links and redirects.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>3 · The lead flow</h2>
+    <ol class="flow">
+      <li>A visitor submits the contact form on the public marketing site.</li>
+      <li>Server code upserts a <strong>People</strong> row by email — the same email never creates a second person.</li>
+      <li>It creates a linked <strong>Contacts</strong> row in status <code>new_lead</code>, carrying the inquiry type and message.</li>
+      <li><em>(Build 2)</em> Resend sends a confirmation email from the teddy bed domain.</li>
+      <li>The operator sees the lead in <code>/admin</code> — newest first — and works it through the pipeline.</li>
+      <li>Each status change writes one <strong>activity_log</strong> row, so the full history is never lost.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>4 · Data model</h2>
+
+    <div class="tablewrap">
+      <table>
+        <caption>People<span class="sub">One row per person, deduplicated by email.</span></caption>
+        <thead><tr><th>Field</th><th>Type</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td><code>id</code></td><td>uuid</td><td>Primary key.</td></tr>
+          <tr><td><code>email</code></td><td>text</td><td>Unique — the dedupe key.</td></tr>
+          <tr><td><code>name</code></td><td>text</td><td>The person's name.</td></tr>
+          <tr><td><code>phone</code></td><td>text</td><td>Contact number.</td></tr>
+          <tr><td><code>company</code></td><td>text</td><td>Kept for completeness; rarely used for this business.</td></tr>
+          <tr><td><code>role</code></td><td>text</td><td>Kept for completeness.</td></tr>
+          <tr><td><code>source_site</code></td><td>text</td><td>Which site captured them.</td></tr>
+          <tr><td><code>ok_to_contact</code></td><td>boolean</td><td>True means they're on the newsletter.</td></tr>
+          <tr><td><code>attributes</code></td><td>jsonb</td><td>Custom attributes live here:<br>• <code>child_name</code> — text<br>• <code>child_birthdate</code> — date</td></tr>
+          <tr><td><code>created_at</code></td><td>timestamptz</td><td>When the person was first captured.</td></tr>
+          <tr><td><code>updated_at</code></td><td>timestamptz</td><td>Last time the record changed.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="tablewrap">
+      <table>
+        <caption>Contacts<span class="sub">Inquiry pipeline; each row links to a person.</span></caption>
+        <thead><tr><th>Field</th><th>Type</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td><code>id</code></td><td>uuid</td><td>Primary key.</td></tr>
+          <tr><td><code>person_id</code></td><td>uuid</td><td>References People(id).</td></tr>
+          <tr><td><code>type</code></td><td>text</td><td>Constrained to teddy bed's inquiry types: <code>product_question</code>, <code>delivery_cost</code>, <code>order_tracking</code>, <code>order_change</code>, <code>return_exchange</code>.</td></tr>
+          <tr><td><code>subject</code></td><td>text</td><td>Short summary of the inquiry.</td></tr>
+          <tr><td><code>message</code></td><td>text</td><td>What the person wrote.</td></tr>
+          <tr><td><code>source</code></td><td>text</td><td>Where the inquiry came from.</td></tr>
+          <tr><td><code>status</code></td><td>text</td><td><code>new_lead</code>, <code>contacted</code>, <code>discovery_call</code>, <code>proposal</code>, <code>won</code>, <code>lost</code>.</td></tr>
+          <tr><td><code>metadata</code></td><td>jsonb</td><td>Any extra structured detail.</td></tr>
+          <tr><td><code>created_at</code></td><td>timestamptz</td><td>When the inquiry landed.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="tablewrap">
+      <table>
+        <caption>activity_log<span class="sub">One row per Contacts status change.</span></caption>
+        <thead><tr><th>Field</th><th>Type</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td><code>id</code></td><td>uuid</td><td>Primary key.</td></tr>
+          <tr><td><code>contact_id</code></td><td>uuid</td><td>References Contacts(id).</td></tr>
+          <tr><td><code>person_id</code></td><td>uuid</td><td>References People(id).</td></tr>
+          <tr><td><code>from_status</code></td><td>text</td><td>Status before the change.</td></tr>
+          <tr><td><code>to_status</code></td><td>text</td><td>Status after the change.</td></tr>
+          <tr><td><code>actor</code></td><td>text</td><td>Who made the change.</td></tr>
+          <tr><td><code>note</code></td><td>text</td><td>Optional note on the change.</td></tr>
+          <tr><td><code>created_at</code></td><td>timestamptz</td><td>When the change happened.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="tablewrap">
+      <table>
+        <caption>Orders<span class="sub">What people bought.</span></caption>
+        <thead><tr><th>Field</th><th>Type</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td><code>id</code></td><td>uuid</td><td>Primary key.</td></tr>
+          <tr><td><code>person_id</code></td><td>uuid</td><td>References People(id).</td></tr>
+          <tr><td><code>product_name</code></td><td>text</td><td>The bed or mattress purchased.</td></tr>
+          <tr><td><code>amount_cents</code></td><td>integer</td><td>Amount in cents (avoids rounding errors).</td></tr>
+          <tr><td><code>currency</code></td><td>text</td><td>e.g. AUD.</td></tr>
+          <tr><td><code>status</code></td><td>text</td><td><code>pending</code>, <code>paid</code>, <code>refunded</code>, <code>cancelled</code>.</td></tr>
+          <tr><td><code>created_at</code></td><td>timestamptz</td><td>When the order was recorded.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note-newsletter">
+      <strong>Newsletter — not a table.</strong> Tracked by <code>People.ok_to_contact = true</code>. Anyone who opted in shows up on the newsletter list; there's no separate table to keep in sync.
+    </div>
+  </section>
+
+  <section>
+    <h2>5 · Relationships</h2>
+    <ul class="rel">
+      <li>One <strong>Person</strong> has many <strong>Contacts</strong> (inquiries).</li>
+      <li>One <strong>Contacts</strong> row has many <strong>activity_log</strong> rows (its status history).</li>
+      <li>One <strong>Person</strong> has many <strong>Orders</strong>.</li>
+    </ul>
+  </section>
+
+  <footer>teddy bed · architecture · companion to Working Files/product-plan.md</footer>
+
+</div>
+</body>
+</html>
