@@ -1,20 +1,20 @@
 # Project Catalog
 
 ## Stack (already installed and wired — record the values)
-- GitHub repo: [confirm]
-- Vercel project: [confirm]
-- Domain: [confirm]
-- Supabase project: [confirm]
-- Supabase URL: [confirm]
-- Supabase service key: [confirm]
-- Resend account: [confirm]
+- GitHub repo: docs → hoffsdaman/day1 (this folder). App code → hoffsdaman/teddy-bed-app (private).
+- Vercel project: code-projects (team teddy-bed) — live at https://code-projects-three.vercel.app. Git-connected to hoffsdaman/teddy-bed-app → pushes to main auto-deploy.
+- Domain: using Vercel subdomain https://code-projects-three.vercel.app. Custom domain www.teddybed.com.au NOT connected yet.
+- Supabase project: iayjntfhewozbqxbjptz ("Hello World"), linked via CLI
+- Supabase URL: https://iayjntfhewozbqxbjptz.supabase.co
+- Supabase service key: set in app .env.local + Vercel (Sensitive). Value not stored here.
+- Resend account: ✅ set up. Sending domain teddybed.com.au VERIFIED (Cloudflare DNS). API key + RESEND_FROM (hello@teddybed.com.au) + RESEND_NOTIFY_TO (hoffsmail@gmail.com) in app .env.local + Vercel. Email wired on form submit.
 
 ## Build (filled as we go)
 - Plan written: [done]
-- Build 1 (small) status: [pending]
-- Admin account seeded: [pending]
-- Build 2 (all) status: [pending]
-- Resend domain verified: [pending]
+- Build 1 (small) status: ✅ (2026-08-31) — schema + RLS, live contact form, admin auth + leads page, deployed & verified end-to-end
+- Admin account seeded: ✅ with email hoffsmail@gmail.com
+- Build 2 (all) status: ✅ (2026-08-31) — admin back-end (People directory searchable, all inquiries + working stage pipeline, activity_log on every change, person detail with full history, Orders add+list, Newsletter) AND Resend email (confirmation to visitor + notification to operator on form submit). Verified end-to-end.
+- Resend domain verified: ✅ teddybed.com.au verified in Resend; confirmation + notification emails wired and tested
 
 # How to use this catalog
 
